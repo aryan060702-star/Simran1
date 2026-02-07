@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Simran 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fdeaea, #fff5f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255,255,255,0.94);
+  padding: 40px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+  max-width: 420px;
+  width: 90%;
+  z-index: 10;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  min-height: 70px;
+  color: #3a3a3a;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.yes {
+  background: #5cbf8a;
+  color: white;
+}
+
+.no {
+  background: transparent;
+  color: rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.no:hover {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
+  75% { transform: translateX(-3px); }
+  100% { transform: translateX(0); }
+}
+
+.dropdown {
+  display: none;
+  margin-top: 15px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.dropdown div {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.dropdown div:hover {
+  background: #f5f5f5;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  color: rgba(255,105,135,0.6);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}
+
+/* Ring screen */
+#ringScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #fff5f7, #fdeaea);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 20;
+}
+
+.ring {
+  font-size: 80px;
+  animation: pop 1.2s ease forwards;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.forever {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards;
+  animation-delay: 1.2s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop muted>
+  <source src="https://drive.google.com/uc?export=download&id=1ODF8bdtZDBkuoiUsr1Tr8YvnnbVex3zr" type="audio/mpeg">
+</audio>
+
+<div class="card" id="mainCard">
+  <h1 id="typedText"></h1>
+
+  <div class="buttons">
+    <button class="yes" onclick="goYes()">Yes</button>
+    <button class="no" onclick="toggleNo()">No</button>
+  </div>
+
+  <div class="dropdown" id="dropdown">
+    <div onclick="sweetNo()">did you mean no, I mean for lifetime</div>
+    <div onclick="sweetNo()">no, wifey please</div>
+  </div>
+</div>
+
+<div id="ringScreen">
+  <div class="ring">💍</div>
+  <div class="forever">Forever starts now.</div>
+</div>
+
+<script>
+const text = "Simran, do you want to be my Valentine? 💘";
+let index = 0;
+const typedText = document.getElementById("typedText");
+
+function typeEffect() {
+  if (index < text.length) {
+    typedText.innerHTML += text.charAt(index);
+    index++;
+    setTimeout(typeEffect, 70);
+  }
+}
+typeEffect();
+
+const music = document.getElementById("music");
+document.body.addEventListener("click", () => {
+  music.muted = false;
+  music.play();
+});
+
+function toggleNo() {
+  document.getElementById("dropdown").style.display = "block";
+}
+
+function sweetNo() {
+  alert("Nice try 😉 There’s only one correct answer.");
+}
+
+function goYes() {
+  document.getElementById("mainCard").style.display = "none";
+  document.getElementById("ringScreen").style.display = "flex";
+  setTimeout(() => {
+    window.location.href = "https://drive.google.com/uc?export=download&id=1bn1A11WRFOmn61CgoAjYP_BWdsBlOPbn";
+  }, 3500);
+}
+
+// Hearts
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 10000);
+}, 500);
+</script>
+
+</body>
+</html>
